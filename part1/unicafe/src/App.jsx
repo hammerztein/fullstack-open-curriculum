@@ -8,6 +8,9 @@ const App = () => {
 	const [good, setGood] = useState(0);
 	const [neutral, setNeutral] = useState(0);
 	const [bad, setBad] = useState(0);
+	const allVotes = good + neutral + bad;
+	const average = allVotes === 0 ? 0 : (good - bad) / allVotes;
+	const positive = (good / allVotes) * 100 || 0;
 
 	const handleClick = (e) => {
 		const btnStates = {
@@ -36,6 +39,9 @@ const App = () => {
 					<li>Good: {good}</li>
 					<li>Neutral: {neutral}</li>
 					<li>Bad: {bad}</li>
+					<li>All Votes: {allVotes}</li>
+					<li>Average: {average.toFixed(2)}</li>
+					<li>Positive Votes: {positive.toFixed(2)}%</li>
 				</ul>
 			</section>
 		</>
