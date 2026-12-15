@@ -6,9 +6,10 @@ const Button = ({ text, onClick }) => {
 
 const StatisticsLine = ({ text, value }) => {
 	return (
-		<li>
-			{text} - {value}
-		</li>
+		<tr>
+			<td>{text}</td>
+			<td>{value}</td>
+		</tr>
 	);
 };
 
@@ -24,14 +25,16 @@ const Statistics = ({ good, neutral, bad, allVotes, average, positive }) => {
 	return (
 		<>
 			<h2>Statistics</h2>
-			<ul>
-				<StatisticsLine text={'Good'} value={good} />
-				<StatisticsLine text={'Neutral'} value={neutral} />
-				<StatisticsLine text={'Bad'} value={bad} />
-				<StatisticsLine text={'All Votes'} value={allVotes} />
-				<StatisticsLine text={'Average'} value={average.toFixed(2)} />
-				<StatisticsLine text={'Positive'} value={`${positive.toFixed(2)}%`} />
-			</ul>
+			<table>
+				<tbody>
+					<StatisticsLine text={'Good'} value={good} />
+					<StatisticsLine text={'Neutral'} value={neutral} />
+					<StatisticsLine text={'Bad'} value={bad} />
+					<StatisticsLine text={'All Votes'} value={allVotes} />
+					<StatisticsLine text={'Average'} value={average.toFixed(2)} />
+					<StatisticsLine text={'Positive'} value={`${positive.toFixed(2)}%`} />
+				</tbody>
+			</table>
 		</>
 	);
 };
