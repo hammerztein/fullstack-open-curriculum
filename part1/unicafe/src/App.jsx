@@ -5,8 +5,16 @@ const Button = ({ text, onClick }) => {
 };
 
 const Statistics = ({ good, neutral, bad, allVotes, average, positive }) => {
+	if (allVotes === 0) {
+		return (
+			<>
+				<p>No feedback</p>
+			</>
+		);
+	}
+
 	return (
-		<section>
+		<>
 			<h2>Statistics</h2>
 			<ul>
 				<li>Good: {good}</li>
@@ -16,7 +24,7 @@ const Statistics = ({ good, neutral, bad, allVotes, average, positive }) => {
 				<li>Average: {average.toFixed(2)}</li>
 				<li>Positive Votes: {positive.toFixed(2)}%</li>
 			</ul>
-		</section>
+		</>
 	);
 };
 
@@ -49,14 +57,16 @@ const App = () => {
 					<Button text={'bad'} onClick={handleClick} />
 				</div>
 			</section>
-			<Statistics
-				good={good}
-				bad={bad}
-				neutral={neutral}
-				allVotes={allVotes}
-				average={average}
-				positive={positive}
-			/>
+			<section>
+				<Statistics
+					good={good}
+					bad={bad}
+					neutral={neutral}
+					allVotes={allVotes}
+					average={average}
+					positive={positive}
+				/>
+			</section>
 		</>
 	);
 };
