@@ -4,6 +4,16 @@ const Button = ({ text, onClick }) => {
 	return <button onClick={onClick}>{text}</button>;
 };
 
+const TopAnecdote = ({ anecdote, votes }) => {
+	return (
+		<article>
+			<h2>Anecdote with most votes</h2>
+			<p>{anecdote}</p>
+			<p>Has {votes} votes</p>
+		</article>
+	);
+};
+
 const App = () => {
 	const anecdotes = [
 		'If it hurts, do it more often.',
@@ -16,7 +26,11 @@ const App = () => {
 		'The only way to go fast, is to go well.',
 	];
 
-	const handleClick = () => {
+	const [selected, setSelected] = useState(0);
+	const [votes, setVotes] = useState(Array(anecdotes.length).fill(0));
+	const indexOfTopVote = votes.indexOf(Math.max(...votes));
+
+	const handleNextClick = () => {
 		const rng = Math.floor(Math.random() * anecdotes.length);
 		setSelected(rng);
 	};
@@ -27,16 +41,18 @@ const App = () => {
 		setVotes(copyOfVotes);
 	};
 
-	const [selected, setSelected] = useState(0);
-	const [votes, setVotes] = useState(Array(anecdotes.length).fill(0));
-
 	return (
-		<>
+		<section>
+			<h1>Anecdote of the day</h1>
 			<p>{anecdotes[selected]}</p>
 			<p>Has {votes[selected]} votes</p>
 			<Button text={'Vote'} onClick={handleVoteClick} />
-			<Button text={'Next Anecdote'} onClick={handleClick} />
-		</>
+			<Button text={'Next Anecdote'} onClick={handleNextClick} />
+			<TopAnecdote
+				anecdote={anecdotes[indexOfTopVote]}
+				votes={votes[indexOfTopVote]}
+			/>
+		</section>
 	);
 };
 
