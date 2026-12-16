@@ -17,11 +17,24 @@ const Content = ({ parts }) => {
 	return <div>{courseParts}</div>;
 };
 
+const Total = ({ exerciseCount }) => {
+	return (
+		<p>
+			<strong>Total of {exerciseCount} exercises</strong>
+		</p>
+	);
+};
+
 const Course = ({ course }) => {
+	const exerciseCount = course.parts.reduce(
+		(sum, current) => sum + current.exercises,
+		0,
+	);
 	return (
 		<>
 			<Header courseTitle={course.name} />
 			<Content parts={course.parts} />
+			<Total exerciseCount={exerciseCount} />
 		</>
 	);
 };
