@@ -1,5 +1,5 @@
-const Header = ({ course }) => {
-	return <h1>{course}</h1>;
+const Header = ({ courseTitle }) => {
+	return <h1>{courseTitle}</h1>;
 };
 
 const Part = ({ name, exercises }) => {
@@ -20,7 +20,7 @@ const Content = ({ parts }) => {
 const Course = ({ course }) => {
 	return (
 		<>
-			<Header course={course.name} />
+			<Header courseTitle={course.name} />
 			<Content parts={course.parts} />
 		</>
 	);
