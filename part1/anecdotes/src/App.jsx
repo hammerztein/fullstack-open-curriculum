@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-const Button = ({ onClick }) => {
-	return <button onClick={onClick}>Next Anecdote</button>;
+const Button = ({ text, onClick }) => {
+	return <button onClick={onClick}>{text}</button>;
 };
 
 const App = () => {
@@ -15,17 +15,27 @@ const App = () => {
 		'Programming without an extremely heavy use of console.log is same as if a doctor would refuse to use x-rays or blood tests when diagnosing patients.',
 		'The only way to go fast, is to go well.',
 	];
+
 	const handleClick = () => {
 		const rng = Math.floor(Math.random() * anecdotes.length);
 		setSelected(rng);
 	};
 
+	const handleVoteClick = () => {
+		const copyOfVotes = [...votes];
+		copyOfVotes[selected]++;
+		setVotes(copyOfVotes);
+	};
+
 	const [selected, setSelected] = useState(0);
+	const [votes, setVotes] = useState(Array(anecdotes.length).fill(0));
 
 	return (
 		<>
 			<p>{anecdotes[selected]}</p>
-			<Button onClick={handleClick} />
+			<p>Has {votes[selected]} votes</p>
+			<Button text={'Vote'} onClick={handleVoteClick} />
+			<Button text={'Next Anecdote'} onClick={handleClick} />
 		</>
 	);
 };
