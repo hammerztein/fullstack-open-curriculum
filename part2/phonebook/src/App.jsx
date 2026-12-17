@@ -6,6 +6,13 @@ const App = () => {
 
 	const addUser = (e) => {
 		e.preventDefault();
+		const isDuplicate = persons.find((person) => person.name === newName);
+
+		if (isDuplicate) {
+			alert(`${newName} is already added to phonebook`);
+			return;
+		}
+
 		if (newName !== '') {
 			const newPerson = {
 				id: persons.length + 1,
