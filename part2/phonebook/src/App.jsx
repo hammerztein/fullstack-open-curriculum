@@ -1,22 +1,49 @@
 import { useState } from 'react';
 
 const App = () => {
-	const [persons, setPersons] = useState([{ name: 'Arto Hellas' }]);
+	const [persons, setPersons] = useState([{ id: 1, name: 'Arto Hellas' }]);
 	const [newName, setNewName] = useState('');
+
+	const addUser = (e) => {
+		e.preventDefault();
+		if (newName !== '') {
+			const newPerson = {
+				id: persons.length + 1,
+				name: newName,
+			};
+
+			setPersons([...persons, newPerson]);
+			setNewName('');
+		}
+	};
+
+	const phonebookNumbers = persons.map((person) => (
+		<p key={person.id}>{person.name}</p>
+	));
 
 	return (
 		<div>
 			<h2>Phonebook</h2>
-			<form>
+			<form onSubmit={addUser}>
 				<div>
-					name: <input />
+					<label htmlFor='name'>Name:</label>
+					<input
+						type='text'
+						name='name'
+						id='name'
+						value={newName}
+						onChange={(e) => setNewName(e.target.value)}
+						required
+					/>
 				</div>
 				<div>
-					<button type='submit'>add</button>
+					<button type='submit'>Add Person</button>
 				</div>
 			</form>
-			<h2>Numbers</h2>
-			...
+			<section>
+				<h2>Numbers</h2>
+				{phonebookNumbers}
+			</section>
 		</div>
 	);
 };
