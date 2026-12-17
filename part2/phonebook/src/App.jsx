@@ -5,6 +5,7 @@ const App = () => {
 		{ id: 1, name: 'Arto Hellas', number: '040-1234567' },
 	]);
 	const [newPerson, setNewPerson] = useState({ name: '', number: '' });
+	const [userFilter, setUserFilter] = useState('');
 
 	const handleFormSubmit = (e) => {
 		e.preventDefault();
@@ -33,6 +34,26 @@ const App = () => {
 		setNewPerson({ ...newPerson, [id]: value });
 	};
 
+	const handleUserSearch = (e) => {
+		setUserFilter(e.target.value);
+	};
+
+	const filteredUsers = () => {
+		const foundPersons = persons.filter((person) =>
+			person.name.toLowerCase().includes(userFilter.toLowerCase()),
+		);
+
+		if (foundPersons.length === 0) {
+			return <p>No persons found!</p>;
+		}
+
+		return foundPersons.map((person) => (
+			<p key={person.id}>
+				{person.name} {person.number}
+			</p>
+		));
+	};
+
 	const phonebookNumbers = persons.map((person) => (
 		<p key={person.id}>
 			{person.name} {person.number}
@@ -42,6 +63,18 @@ const App = () => {
 	return (
 		<div>
 			<h2>Phonebook</h2>
+			<div>
+				<label htmlFor='search'>
+					Filter shown with:
+					<input
+						type='text'
+						name='search'
+						id='search'
+						value={userFilter}
+						onChange={handleUserSearch}
+					/>
+				</label>
+			</div>
 			<form onSubmit={handleFormSubmit}>
 				<div>
 					<label htmlFor='name'>Name:</label>
@@ -71,7 +104,7 @@ const App = () => {
 			</form>
 			<section>
 				<h2>Numbers</h2>
-				{phonebookNumbers}
+				{userFilter !== '' ? filteredUsers() : phonebookNumbers}
 			</section>
 		</div>
 	);
