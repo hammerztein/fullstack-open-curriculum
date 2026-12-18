@@ -1,12 +1,17 @@
-const Person = ({ person }) => {
+const Person = ({ person, onDelete }) => {
 	return (
-		<p>
-			{person.name} {person.number}
-		</p>
+		<>
+			<p>
+				{person.name} {person.number}{' '}
+				<button type='button' onClick={() => onDelete(person.id)}>
+					Delete
+				</button>
+			</p>
+		</>
 	);
 };
 
-const Persons = ({ persons, userFilter }) => {
+const Persons = ({ persons, userFilter, onDelete }) => {
 	const personsToShow =
 		userFilter !== ''
 			? persons.filter((person) =>
@@ -17,7 +22,7 @@ const Persons = ({ persons, userFilter }) => {
 	if (personsToShow.length === 0) return <p>No persons found!</p>;
 
 	return personsToShow.map((person) => (
-		<Person key={person.id} person={person} />
+		<Person key={person.id} person={person} onDelete={onDelete} />
 	));
 };
 

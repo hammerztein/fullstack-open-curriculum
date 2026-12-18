@@ -34,6 +34,14 @@ const App = () => {
 		}
 	};
 
+	const handleDelte = (id) => {
+		if (window.confirm('Are you sure you want to the person?')) {
+			personService.deletePerson(id).then(() => {
+				setPersons((prev) => prev.filter((person) => person.id !== id));
+			});
+		}
+	};
+
 	const handleInputChange = (e) => {
 		const { id, value } = e.target;
 
@@ -56,7 +64,11 @@ const App = () => {
 			/>
 			<section>
 				<h2>Numbers</h2>
-				<Persons persons={persons} userFilter={userFilter} />
+				<Persons
+					persons={persons}
+					userFilter={userFilter}
+					onDelete={handleDelte}
+				/>
 			</section>
 		</div>
 	);
