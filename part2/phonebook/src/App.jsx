@@ -17,16 +17,28 @@ const App = () => {
 
 	const handleFormSubmit = (e) => {
 		e.preventDefault();
-		const isDuplicate = persons.find(
+		const duplicatePerson = persons.find(
 			(person) => person.name === newPerson.name,
 		);
 
-		if (isDuplicate) {
-			alert(`${newPerson.name} is already added to phonebook`);
-			return;
-		}
+		if (duplicatePerson) {
+			const userConfirmation = window.confirm(
+				'Person is already in the phonebook, do you wish to update the phone number?',
+			);
 
-		if (newPerson.name !== '') {
+			if (userConfirmation) {
+				personService
+					.updatePhoneNumber(duplicatePerson.id, newPerson)
+					.then((updatedPerson) => {
+						setPersons((prev) => {
+							return prev.map((person) => {
+								return person.id === updatedPerson.id ? updatedPerson : person;
+							});
+						});
+						setNewPerson({ name: '', number: '' });
+					});
+			}
+		} else if (newPerson.name !== '') {
 			personService.create(newPerson).then((person) => {
 				setPersons([...persons, person]);
 				setNewPerson({ name: '', number: '' });
@@ -35,7 +47,10 @@ const App = () => {
 	};
 
 	const handleDelte = (id) => {
-		if (window.confirm('Are you sure you want to the person?')) {
+		const userConfirmation = window.confirm(
+			'Are you sure you want to the person?',
+		);
+		if (userConfirmation) {
 			personService.deletePerson(id).then(() => {
 				setPersons((prev) => prev.filter((person) => person.id !== id));
 			});

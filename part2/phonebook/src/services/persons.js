@@ -17,9 +17,15 @@ const deletePerson = (id) => {
 	return request.then((response) => response.data);
 };
 
+const updatePhoneNumber = (id, personObj) => {
+	const request = axios.put(`${URL}/${id}`, personObj);
+	return request.then((response) => response.data);
+};
+
 export default {
 	getAll,
 	create,
 	deletePerson,
+	updatePhoneNumber,
 };
 
