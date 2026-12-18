@@ -1,14 +1,19 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import Filter from './components/Filter';
 import PersonForm from './components/PersonForm';
 import Persons from './components/Persons';
 
 const App = () => {
-	const [persons, setPersons] = useState([
-		{ id: 1, name: 'Arto Hellas', number: '040-1234567' },
-	]);
+	const [persons, setPersons] = useState([]);
 	const [newPerson, setNewPerson] = useState({ name: '', number: '' });
 	const [userFilter, setUserFilter] = useState('');
+
+	useEffect(() => {
+		axios.get('http://localhost:3001/persons').then((response) => {
+			setPersons(response.data);
+		});
+	}, []);
 
 	const handleFormSubmit = (e) => {
 		e.preventDefault();
