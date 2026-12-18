@@ -27,12 +27,12 @@ const App = () => {
 		}
 
 		if (newPerson.name !== '') {
-			const personWithId = {
-				id: persons.length + 1,
-				...newPerson,
-			};
-			setPersons([...persons, personWithId]);
-			setNewPerson({ name: '', number: '' });
+			axios
+				.post('http://localhost:3001/persons', newPerson)
+				.then((response) => {
+					setPersons([...persons, response.data]);
+					setNewPerson({ name: '', number: '' });
+				});
 		}
 	};
 
