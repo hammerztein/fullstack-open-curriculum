@@ -27,8 +27,12 @@ const App = () => {
 			);
 
 			if (userConfirmation) {
+				const updatedNewPerson = {
+					...duplicatePerson,
+					number: newPerson.number,
+				};
 				personService
-					.updatePhoneNumber(duplicatePerson.id, newPerson)
+					.updatePhoneNumber(duplicatePerson.id, updatedNewPerson)
 					.then((updatedPerson) => {
 						setPersons((prev) => {
 							return prev.map((person) => {
@@ -40,7 +44,7 @@ const App = () => {
 			}
 		} else if (newPerson.name !== '') {
 			personService.create(newPerson).then((person) => {
-				setPersons([...persons, person]);
+				setPersons((prev) => [...prev, person]);
 				setNewPerson({ name: '', number: '' });
 			});
 		}
