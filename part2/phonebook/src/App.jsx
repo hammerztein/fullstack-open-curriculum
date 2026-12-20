@@ -10,9 +10,14 @@ const App = () => {
 	const [userFilter, setUserFilter] = useState('');
 
 	useEffect(() => {
-		personService.getAll().then((persons) => {
-			setPersons(persons);
-		});
+		personService
+			.getAll()
+			.then((persons) => {
+				setPersons(persons);
+			})
+			.catch((error) => {
+				console.error('Failed to fetch persons', error);
+			});
 	}, []);
 
 	const handleFormSubmit = (e) => {
@@ -40,13 +45,21 @@ const App = () => {
 							});
 						});
 						setNewPerson({ name: '', number: '' });
+					})
+					.catch((error) => {
+						console.error('Failed to updated user phone number', error);
 					});
 			}
 		} else if (newPerson.name !== '') {
-			personService.create(newPerson).then((person) => {
-				setPersons((prev) => [...prev, person]);
-				setNewPerson({ name: '', number: '' });
-			});
+			personService
+				.create(newPerson)
+				.then((person) => {
+					setPersons((prev) => [...prev, person]);
+					setNewPerson({ name: '', number: '' });
+				})
+				.catch((error) => {
+					console.error('Failed to add user to the phonebook', error);
+				});
 		}
 	};
 
@@ -55,9 +68,14 @@ const App = () => {
 			'Are you sure you want to the person?',
 		);
 		if (userConfirmation) {
-			personService.deletePerson(id).then(() => {
-				setPersons((prev) => prev.filter((person) => person.id !== id));
-			});
+			personService
+				.deletePerson(id)
+				.then(() => {
+					setPersons((prev) => prev.filter((person) => person.id !== id));
+				})
+				.catch((error) => {
+					console.error('Failed to delete a person', error);
+				});
 		}
 	};
 
