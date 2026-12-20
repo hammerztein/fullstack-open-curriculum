@@ -1,0 +1,29 @@
+.error {
+	color: red;
+	background: lightgrey;
+	font-size: 20px;
+	border-style: solid;
+	border-radius: 5px;
+	padding: 10px;
+	margin-block: 10px;
+}
+
+.notification {
+	padding: 10px;
+	margin-block: 10px;
+	font-size: 20px;
+	border-style: solid;
+	border-radius: 5px;
+}
+
+.error {
+	background-color: tomato;
+	border-color: red;
+	color: white;
+}
+
+.success {
+	background-color: limegreen;
+	border-color: darkgreen;
+	color: white;
+}

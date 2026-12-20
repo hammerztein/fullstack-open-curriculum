@@ -3,11 +3,13 @@ import personService from './services/persons';
 import Filter from './components/Filter';
 import PersonForm from './components/PersonForm';
 import Persons from './components/Persons';
+import Notification from './components/Notification';
 
 const App = () => {
 	const [persons, setPersons] = useState([]);
 	const [newPerson, setNewPerson] = useState({ name: '', number: '' });
 	const [userFilter, setUserFilter] = useState('');
+	const [notificationDetails, setNotificationDetails] = useState(null);
 
 	useEffect(() => {
 		personService
@@ -16,7 +18,13 @@ const App = () => {
 				setPersons(persons);
 			})
 			.catch((error) => {
-				console.error('Failed to fetch persons', error);
+				setNotificationDetails({
+					message: `Failed to fetch persons ${error}`,
+					type: 'error',
+				});
+				setTimeout(() => {
+					setNotificationDetails(null);
+				}, 5000);
 			});
 	}, []);
 
@@ -44,10 +52,26 @@ const App = () => {
 								return person.id === updatedPerson.id ? updatedPerson : person;
 							});
 						});
+						setNotificationDetails({
+							message: `${updatedNewPerson.name} phone number updated successfully!`,
+							type: 'success',
+						});
+						setTimeout(() => {
+							setNotificationDetails(null);
+						}, 5000);
 						setNewPerson({ name: '', number: '' });
 					})
 					.catch((error) => {
-						console.error('Failed to updated user phone number', error);
+						setNotificationDetails({
+							message: `User ${updatedNewPerson.name} was already deleted from the server! ${error}`,
+							type: 'error',
+						});
+						setPersons((prev) =>
+							prev.filter((person) => person.id !== updatedNewPerson.id),
+						);
+						setTimeout(() => {
+							setNotificationDetails(null);
+						}, 5000);
 					});
 			}
 		} else if (newPerson.name !== '') {
@@ -55,17 +79,30 @@ const App = () => {
 				.create(newPerson)
 				.then((person) => {
 					setPersons((prev) => [...prev, person]);
+					setNotificationDetails({
+						message: `${person.name} added successfully!`,
+						type: 'success',
+					});
+					setTimeout(() => {
+						setNotificationDetails(null);
+					}, 5000);
 					setNewPerson({ name: '', number: '' });
 				})
 				.catch((error) => {
-					console.error('Failed to add user to the phonebook', error);
+					setNotificationDetails({
+						message: `Failed to add user to the phonebook ${error}`,
+						type: 'error',
+					});
+					setTimeout(() => {
+						setNotificationDetails(null);
+					}, 5000);
 				});
 		}
 	};
 
-	const handleDelte = (id) => {
+	const handleDelete = (id) => {
 		const userConfirmation = window.confirm(
-			'Are you sure you want to the person?',
+			'Are you sure you want to delete the person from the phonebook?',
 		);
 		if (userConfirmation) {
 			personService
@@ -74,7 +111,13 @@ const App = () => {
 					setPersons((prev) => prev.filter((person) => person.id !== id));
 				})
 				.catch((error) => {
-					console.error('Failed to delete a person', error);
+					setNotificationDetails({
+						message: `User was already deleted from the phonebook! ${error}`,
+						type: 'error',
+					});
+					setTimeout(() => {
+						setNotificationDetails(null);
+					}, 5000);
 				});
 		}
 	};
@@ -93,6 +136,7 @@ const App = () => {
 		<div>
 			<h2>Phonebook</h2>
 			<Filter userFilter={userFilter} onFilterChange={handleFilterChange} />
+			<Notification notificationDetails={notificationDetails} />
 			<PersonForm
 				name={newPerson.name}
 				number={newPerson.number}
@@ -104,7 +148,7 @@ const App = () => {
 				<Persons
 					persons={persons}
 					userFilter={userFilter}
-					onDelete={handleDelte}
+					onDelete={handleDelete}
 				/>
 			</section>
 		</div>
