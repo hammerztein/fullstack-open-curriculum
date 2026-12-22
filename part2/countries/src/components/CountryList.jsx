@@ -1,11 +1,21 @@
 import Country from './Country';
 
-const CountryItem = ({ country }) => {
-	return <li>{country.name.common}</li>;
+const CountryItem = ({ country, onShow }) => {
+	return (
+		<li>
+			<span style={{ marginInlineEnd: '4px' }}>{country.name.common}</span>
+			<button onClick={() => onShow(country)} type='button'>
+				Show
+			</button>
+		</li>
+	);
 };
 
-const CountryList = ({ countries }) => {
+const CountryList = ({ countries, selectedCountry, onSelectCountry }) => {
 	const renderOuput = () => {
+		if (selectedCountry) {
+			return <Country country={selectedCountry} />;
+		}
 		if (countries.length > 10) {
 			return <p>Too many matches, specify another filter</p>;
 		}
@@ -21,7 +31,11 @@ const CountryList = ({ countries }) => {
 		return (
 			<ul>
 				{countries.map((country) => (
-					<CountryItem key={country.cca3} country={country} />
+					<CountryItem
+						key={country.cca3}
+						country={country}
+						onShow={onSelectCountry}
+					/>
 				))}
 			</ul>
 		);

@@ -1,4 +1,5 @@
 const Country = ({ country }) => {
+	const languages = Object.values(country.language) || [];
 	return (
 		<>
 			<h1>{country.name.common}</h1>
@@ -6,7 +7,7 @@ const Country = ({ country }) => {
 			<p>Area {country.area}</p>
 			<h2>Languages</h2>
 			<ul>
-				{Object.values(country.languages).map((language) => (
+				{languages.map((language) => (
 					<li key={language}>{language}</li>
 				))}
 			</ul>
@@ -20,3 +21,4 @@ const Country = ({ country }) => {
 };
 
 export default Country;
+
