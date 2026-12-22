@@ -2,16 +2,27 @@ import { useEffect, useState } from 'react';
 import countryService from './services/countries';
 import SearchInput from './components/SearchInput';
 import CountryList from './components/CountryList';
+import Loader from './components/Loader';
 
 const App = () => {
 	const [countries, setCountries] = useState([]);
 	const [selectedCountry, setSelectedCountry] = useState(null);
 	const [filter, setFilter] = useState('');
+	const [isLoading, setIsLoading] = useState(true);
+	const [errorMsg, setErrorMsg] = useState('');
 
 	useEffect(() => {
-		countryService.getAll().then((countries) => {
-			setCountries(countries);
-		});
+		countryService
+			.getAll()
+			.then((countries) => {
+				setCountries(countries);
+			})
+			.catch((error) => {
+				setErrorMsg(`Failed to fetch countries: ${error}`);
+			})
+			.finally(() => {
+				setIsLoading(false);
+			});
 	}, []);
 
 	const handleSearch = (e) => {
@@ -30,12 +41,18 @@ const App = () => {
 
 	return (
 		<section>
-			<SearchInput onSearch={handleSearch} />
-			<CountryList
-				countries={filteredCountries}
-				selectedCountry={selectedCountry}
-				onSelectCountry={handleCountrySelection}
-			/>
+			<SearchInput onSearch={handleSearch} filter={filter} />
+			{isLoading ? (
+				<Loader />
+			) : errorMsg !== '' ? (
+				<p>{errorMsg}</p>
+			) : (
+				<CountryList
+					countries={filteredCountries}
+					selectedCountry={selectedCountry}
+					onSelectCountry={handleCountrySelection}
+				/>
+			)}
 		</section>
 	);
 };

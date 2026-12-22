@@ -1,4 +1,4 @@
-const SearchInput = ({ onSearch }) => {
+const SearchInput = ({ onSearch, filter }) => {
 	return (
 		<div>
 			<label htmlFor='country'>Find countries: </label>
@@ -6,6 +6,7 @@ const SearchInput = ({ onSearch }) => {
 				type='text'
 				id='country'
 				name='country'
+				value={filter}
 				onChange={onSearch}
 				required
 			/>
