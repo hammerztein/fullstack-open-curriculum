@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import countryService from './services/countries';
 import SearchInput from './components/SearchInput';
-import Countries from './components/Countries';
+import CountryList from './components/CountryList';
 
 const App = () => {
 	const [countries, setCountries] = useState([]);
@@ -22,7 +22,7 @@ const App = () => {
 	return (
 		<section>
 			<SearchInput onSearch={handleSearch} />
-			<Countries countries={countries} />
+			<CountryList countries={countries} />
 		</section>
 	);
 };
