@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import countryService from './services/countries';
+
 import SearchInput from './components/SearchInput';
 import CountryList from './components/CountryList';
 import Loader from './components/Loader';
@@ -18,7 +19,7 @@ const App = () => {
 				setCountries(countries);
 			})
 			.catch((error) => {
-				setErrorMsg(`Failed to fetch countries: ${error}`);
+				setErrorMsg(`Failed to fetch countries: ${error?.message}`);
 			})
 			.finally(() => {
 				setIsLoading(false);

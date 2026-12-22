@@ -1,7 +1,5 @@
-const Loader = ({ isLoading }) => {
-	if (!isLoading) return;
-
-	return <p>Loading countries data...</p>;
+const Loader = () => {
+	return <p>Loading data...</p>;
 };
 
 export default Loader;
