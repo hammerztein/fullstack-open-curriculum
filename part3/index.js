@@ -3,7 +3,7 @@ import express from 'express';
 const app = express();
 const PORT = 3001;
 
-const persons = [
+let persons = [
 	{
 		id: '1',
 		name: 'Arto Hellas',
@@ -51,6 +51,13 @@ app.get('/api/persons/:id', (request, response) => {
 			})
 			.end();
 	}
+});
+
+app.delete('/api/persons/:id', (request, response) => {
+	const { id } = request.params;
+	persons = persons.filter((person) => person.id !== id);
+
+	response.status(204).end();
 });
 
 app.listen(PORT, () => {
