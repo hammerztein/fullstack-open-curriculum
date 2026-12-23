@@ -73,6 +73,13 @@ app.delete('/api/persons/:id', (request, response) => {
 
 app.post('/api/persons', (request, response) => {
 	const { name, number } = request.body;
+	const isDuplicate = persons.find((person) => person.name === name);
+
+	if (isDuplicate) {
+		return response.json({
+			error: 'Name must be unique!',
+		});
+	}
 
 	if (!name) {
 		return response.json({
