@@ -37,6 +37,22 @@ app.get('/info', (request, response) => {
 	`);
 });
 
+app.get('/api/persons/:id', (request, response) => {
+	const { id } = request.params;
+	const person = persons.find((person) => person.id === id);
+
+	if (person) {
+		response.json(person);
+	} else {
+		response
+			.status(404)
+			.json({
+				error: 'No person found!',
+			})
+			.end();
+	}
+});
+
 app.listen(PORT, () => {
 	console.log(`Server is running on ${new URL(`http://localhost:${PORT}`)}`);
 });
