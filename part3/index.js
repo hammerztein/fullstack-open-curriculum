@@ -3,6 +3,17 @@ import express from 'express';
 const app = express();
 const PORT = 3001;
 
+app.use(express.json());
+
+const generateId = () => {
+	const maxId =
+		persons.length > 0
+			? Math.max(...persons.map((person) => Number(person.id)))
+			: 0;
+
+	return String(maxId + 1);
+};
+
 let persons = [
 	{
 		id: '1',
@@ -58,6 +69,32 @@ app.delete('/api/persons/:id', (request, response) => {
 	persons = persons.filter((person) => person.id !== id);
 
 	response.status(204).end();
+});
+
+app.post('/api/persons', (request, response) => {
+	const { name, number } = request.body;
+
+	if (!name) {
+		return response.json({
+			error: 'Person name is missing',
+		});
+	}
+
+	if (!number) {
+		return response.json({
+			error: 'Person phone number is missing',
+		});
+	}
+
+	const newPerson = {
+		id: generateId(),
+		name,
+		number,
+	};
+
+	persons = [...persons, newPerson];
+
+	response.json(newPerson);
 });
 
 app.listen(PORT, () => {
