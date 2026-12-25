@@ -1,9 +1,14 @@
 import express from 'express';
+import morgan from 'morgan';
 
 const app = express();
 const PORT = 3001;
+morgan('tiny');
 
 app.use(express.json());
+app.use(
+	morgan(':method :url :status :res[content-length] - :response-time ms'),
+);
 
 const generateId = () => {
 	const maxId =
@@ -107,4 +112,3 @@ app.post('/api/persons', (request, response) => {
 app.listen(PORT, () => {
 	console.log(`Server is running on ${new URL(`http://localhost:${PORT}`)}`);
 });
-
