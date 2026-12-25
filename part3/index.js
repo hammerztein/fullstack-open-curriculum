@@ -3,11 +3,10 @@ import morgan from 'morgan';
 
 const app = express();
 const PORT = 3001;
-morgan('tiny');
-
 app.use(express.json());
+morgan.token('body', (request, response) => JSON.stringify(request.body));
 app.use(
-	morgan(':method :url :status :res[content-length] - :response-time ms'),
+	morgan(':method :url :status :res[content-length] - :response-time ms :body'),
 );
 
 const generateId = () => {
@@ -17,6 +16,10 @@ const generateId = () => {
 			: 0;
 
 	return String(maxId + 1);
+};
+
+const unknownEndpoint = (request, response, next) => {
+	response.status(404).send({ error: 'Unknown endpoint' });
 };
 
 let persons = [
@@ -108,6 +111,8 @@ app.post('/api/persons', (request, response) => {
 
 	response.json(newPerson);
 });
+
+app.use(unknownEndpoint);
 
 app.listen(PORT, () => {
 	console.log(`Server is running on ${new URL(`http://localhost:${PORT}`)}`);
