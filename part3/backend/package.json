@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --watch index.js",
-    "start": "node index.js"
+    "start": "node index.js",
+	"build:ui": "rm -rf dist && cd ../frontend && npm run build && cp -r dist ../backend",
+	"deploy": "npm run build:ui && git add . && git commit -m uibuild && git push"
   },
   "author": "Aleksandr Jampolski",
   "license": "ISC",
