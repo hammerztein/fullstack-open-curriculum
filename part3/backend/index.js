@@ -46,35 +46,20 @@ app.delete('/api/persons/:id', (request, response) => {
 
 app.post('/api/persons', (request, response) => {
 	const { name, number } = request.body;
-	const isDuplicate = persons.find((person) => person.name === name);
 
-	if (isDuplicate) {
-		return response.json({
-			error: 'Name must be unique!',
-		});
-	}
-
-	if (!name) {
-		return response.json({
-			error: 'Person name is missing',
-		});
-	}
-
-	if (!number) {
-		return response.json({
-			error: 'Person phone number is missing',
-		});
-	}
-
-	const newPerson = {
-		id: generateId(),
+	const person = new Person({
 		name,
 		number,
-	};
+	});
 
-	persons = [...persons, newPerson];
-
-	response.json(newPerson);
+	person
+		.save()
+		.then((savedPerson) => {
+			response.json(savedPerson);
+		})
+		.catch((error) => {
+			response.json({ message: 'Failed to save a person!' });
+		});
 });
 
 app.use(unknownEndpoint);
