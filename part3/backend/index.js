@@ -17,24 +17,50 @@ const unknownEndpoint = (request, response, next) => {
 	response.status(404).send({ error: 'Unknown endpoint' });
 };
 
+const errorHandler = (error, request, response, next) => {
+	console.error(error.message);
+
+	if (error.name === 'CastError') {
+		return response.status(400).send({ error: 'Malformatted id' });
+	}
+
+	next(error);
+};
+
 app.get('/api/persons', (request, response) => {
-	Person.find({}).then((persons) => response.json(persons));
+	Person.find({})
+		.then((persons) => response.json(persons))
+		.catch((error) => {
+			console.error(error);
+			response.status(404).json({ error: 'Failed to load persons!' });
+		});
 });
 
 app.get('/info', (request, response) => {
-	Person.find({}).then((persons) =>
-		response.send(`
+	Person.find({})
+		.then((persons) =>
+			response.send(`
 		<p>Phonebook has info for ${persons.length} people</p>
 		<p>${new Date()}</p>
 	`),
-	);
+		)
+		.catch((error) => {
+			console.error(error);
+			response.status(404).json({ error: 'Failed to load info!' });
+		});
 });
 
-app.get('/api/persons/:id', (request, response) => {
+app.get('/api/persons/:id', (request, response, next) => {
 	const { id } = request.params;
 	Person.findById(id)
-		.then((person) => response.json(person))
-		.catch((error) => response.json({ message: 'No person found' }).end());
+		.then((person) => {
+			if (person) {
+				response.json(person);
+			} else {
+				response.json({ message: 'No person found' }).status(404).end();
+			}
+		})
+		.catch((error) => next(error));
 });
 
 app.delete('/api/persons/:id', (request, response) => {
@@ -63,6 +89,7 @@ app.post('/api/persons', (request, response) => {
 });
 
 app.use(unknownEndpoint);
+app.use(errorHandler);
 
 app.listen(PORT, () => {
 	console.log(`Server is running on ${new URL(`http://localhost:${PORT}`)}`);
