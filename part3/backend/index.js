@@ -7,7 +7,6 @@ const app = express();
 const PORT = process.env.PORT;
 app.use(express.json());
 app.use(express.static('dist'));
-app.use;
 morgan.token('body', (request, response) => JSON.stringify(request.body));
 app.use(
 	morgan(':method :url :status :res[content-length] - :response-time ms :body'),
@@ -27,16 +26,15 @@ const errorHandler = (error, request, response, next) => {
 	next(error);
 };
 
-app.get('/api/persons', (request, response) => {
+app.get('/api/persons', (request, response, next) => {
 	Person.find({})
 		.then((persons) => response.json(persons))
 		.catch((error) => {
-			console.error(error);
-			response.status(404).json({ error: 'Failed to load persons!' });
+			next(error);
 		});
 });
 
-app.get('/info', (request, response) => {
+app.get('/info', (request, response, next) => {
 	Person.find({})
 		.then((persons) =>
 			response.send(`
@@ -45,8 +43,7 @@ app.get('/info', (request, response) => {
 	`),
 		)
 		.catch((error) => {
-			console.error(error);
-			response.status(404).json({ error: 'Failed to load info!' });
+			next(error);
 		});
 });
 
@@ -57,13 +54,13 @@ app.get('/api/persons/:id', (request, response, next) => {
 			if (person) {
 				response.json(person);
 			} else {
-				response.json({ message: 'No person found' }).status(404).end();
+				response.status(404).json({ message: 'No person found' }).end();
 			}
 		})
 		.catch((error) => next(error));
 });
 
-app.delete('/api/persons/:id', (request, response) => {
+app.delete('/api/persons/:id', (request, response, next) => {
 	const { id } = request.params;
 
 	Person.findByIdAndDelete(id)
@@ -73,28 +70,30 @@ app.delete('/api/persons/:id', (request, response) => {
 		.catch((error) => next(error));
 });
 
-app.put('/api/persons/:id', (request, response) => {
+app.put('/api/persons/:id', (request, response, next) => {
 	const { name, number } = request.body;
 	const { id } = request.params;
 
-	Person.findById(id).then((person) => {
-		if (!person) {
-			return response.json({ message: 'No person found' }).status(404).end();
-		}
+	Person.findById(id)
+		.then((person) => {
+			if (!person) {
+				return response.status(404).json({ message: 'No person found' }).end();
+			}
 
-		person.name = name;
-		person.number = number;
+			person.name = name;
+			person.number = number;
 
-		return person
-			.save()
-			.then((updatedPerson) => {
-				response.json(updatedPerson);
-			})
-			.catch((error) => next(error));
-	});
+			return person
+				.save()
+				.then((updatedPerson) => {
+					response.json(updatedPerson);
+				})
+				.catch((error) => next(error));
+		})
+		.catch((error) => next(error));
 });
 
-app.post('/api/persons', (request, response) => {
+app.post('/api/persons', (request, response, next) => {
 	const { name, number } = request.body;
 
 	const person = new Person({
@@ -108,7 +107,7 @@ app.post('/api/persons', (request, response) => {
 			response.json(savedPerson);
 		})
 		.catch((error) => {
-			response.json({ message: 'Failed to save a person!' });
+			next(error);
 		});
 });
 
