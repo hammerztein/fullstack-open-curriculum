@@ -73,6 +73,27 @@ app.delete('/api/persons/:id', (request, response) => {
 		.catch((error) => next(error));
 });
 
+app.put('/api/persons/:id', (request, response) => {
+	const { name, number } = request.body;
+	const { id } = request.params;
+
+	Person.findById(id).then((person) => {
+		if (!person) {
+			return response.json({ message: 'No person found' }).status(404).end();
+		}
+
+		person.name = name;
+		person.number = number;
+
+		return person
+			.save()
+			.then((updatedPerson) => {
+				response.json(updatedPerson);
+			})
+			.catch((error) => next(error));
+	});
+});
+
 app.post('/api/persons', (request, response) => {
 	const { name, number } = request.body;
 
