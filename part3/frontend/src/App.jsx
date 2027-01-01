@@ -90,7 +90,7 @@ const App = () => {
 				})
 				.catch((error) => {
 					setNotificationDetails({
-						message: `Failed to add user to the phonebook ${error}`,
+						message: error.response.data.error,
 						type: 'error',
 					});
 					setTimeout(() => {
@@ -156,4 +156,3 @@ const App = () => {
 };
 
 export default App;
-
