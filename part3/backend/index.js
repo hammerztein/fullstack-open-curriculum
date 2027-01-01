@@ -7,12 +7,12 @@ const app = express();
 const PORT = process.env.PORT;
 app.use(express.json());
 app.use(express.static('dist'));
-morgan.token('body', (request, response) => JSON.stringify(request.body));
+morgan.token('body', (request) => JSON.stringify(request.body));
 app.use(
 	morgan(':method :url :status :res[content-length] - :response-time ms :body'),
 );
 
-const unknownEndpoint = (request, response, next) => {
+const unknownEndpoint = (request, response) => {
 	response.status(404).send({ error: 'Unknown endpoint' });
 };
 
@@ -68,7 +68,7 @@ app.delete('/api/persons/:id', (request, response, next) => {
 	const { id } = request.params;
 
 	Person.findByIdAndDelete(id)
-		.then((result) => {
+		.then(() => {
 			response.status(204).end();
 		})
 		.catch((error) => next(error));
@@ -121,3 +121,4 @@ app.use(errorHandler);
 app.listen(PORT, () => {
 	console.log(`Server is running on ${new URL(`http://localhost:${PORT}`)}`);
 });
+
