@@ -63,12 +63,9 @@ const App = () => {
 					})
 					.catch((error) => {
 						setNotificationDetails({
-							message: `User ${updatedNewPerson.name} was already deleted from the server! ${error}`,
+							message: error.response.data.error,
 							type: 'error',
 						});
-						setPersons((prev) =>
-							prev.filter((person) => person.id !== updatedNewPerson.id),
-						);
 						setTimeout(() => {
 							setNotificationDetails(null);
 						}, 5000);
